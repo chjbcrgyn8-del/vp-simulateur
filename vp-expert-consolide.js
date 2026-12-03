@@ -81,7 +81,7 @@
    if(!L.length)return `<div class="emsg"><b>Aucune mesure ${esc(src)} n’est reliée à ce défaut</b> dans le référentiel : les leviers se classent d’après le QQOQCP.</div>`;
    const man=S.br!=='conforme';
    const rows=L.map(({p,dir})=>{const m=P(p),s=stat(p,dir),k=cls(s);
-    const val=man?`<input type="text" inputmode="decimal" maxlength="30" class="vpmesin" data-mes="${esc(p)}" value="${esc(S.mes[p]??'')}" aria-label="Valeur relevée, ${esc(nameOf(m))}" placeholder="relevé">${esc(unit(m))}`:`<b>${fmt(m,s.cur)}</b>${esc(unit(m))}`;
+    const val=man?`<input type="text" inputmode="${m.dec===0?'numeric':'decimal'}" maxlength="30" class="vpmesin" data-mes="${esc(p)}" value="${esc(S.mes[p]??'')}" aria-label="Valeur relevée, ${esc(nameOf(m))}" placeholder="relevé">${esc(unit(m))}`:`<b>${fmt(m,s.cur)}</b>${esc(unit(m))}`;
     const avg=man?'<span class="sl">avec VP Predict</span>':fmt(m,s.avg)+esc(unit(m));
     const tr=s.trend==='none'?(man?'<span class="sl">avec VP Predict</span>':'—'):s.trend==='stable'?'Stable':s.trend==='defav'?'<b>Défavorable</b> '+(s.cur>s.avg?'↗':'↘'):'Favorable';
     return `<tr class="${k}"><th scope="row">${esc(nameOf(m))}<small>${dir==='haut'?'défavorable si trop haut':dir==='bas'?'défavorable si trop bas':'défavorable si hors réglage ou instable'}</small></th><td>${fmt(m,m.c)} ± ${fmt(m,m.tol)}${esc(unit(m))}</td><td>${val}</td><td>${avg}</td><td>${tr}</td><td><span class="mst ${k}">${label(s)}</span></td></tr>`}).join('');

@@ -63,7 +63,7 @@ const TWINS_CA={
 /* ---------- 2. Est / N’est pas, dernière bonne série, répétabilité ---------- */
 const QX=[
  ['empr','Où ? Empreintes touchées',[['une','Une seule empreinte'],['plusieurs','Plusieurs, pas toutes'],['toutes','Toutes les empreintes'],['mono','Moule mono-empreinte']]],
- ['repet','Quand ? Répétabilité',[['toujours','Toujours, à chaque cycle'],['bouffees','Par bouffées'],['rare','Un cycle sur n, aléatoire']]],
+ ['repet','Quand ? Répétabilité',[['toujours','Toujours, à chaque cycle'],['bouffees','Par moulée'],['rare','Un cycle sur n, aléatoire']]],
  ['lot','Depuis la dernière bonne série : la matière',[['meme','Même lot'],['nouveau','Nouveau lot'],['nsp','Je ne sais pas']]],
  ['moule','Depuis la dernière bonne série : le moule',[['non','Rien'],['maint','Intervention ou nettoyage'],['mont','Remontage sur une autre presse']]],
  ['machine','Depuis la dernière bonne série : la machine',[['non','Rien'],['oui','Intervention, périphérique ou réglage changé']]],
@@ -72,7 +72,7 @@ const QX=[
 ];
 const QX_DC=[
  ['empr','Où ? Machines ou postes touchés',[['une','Une seule machine'],['plusieurs','Plusieurs, pas toutes'],['toutes','Toutes']]],
- ['repet','Quand ? Répétabilité',[['toujours','Toujours, à chaque pièce'],['bouffees','Par bouffées'],['rare','Une pièce sur n, aléatoire']]],
+ ['repet','Quand ? Répétabilité',[['toujours','Toujours, à chaque pièce'],['bouffees','Par moulée'],['rare','Une pièce sur n, aléatoire']]],
  ['lot','Depuis la dernière bonne série : la matière',[['meme','Même lot'],['nouveau','Nouveau lot'],['nsp','Je ne sais pas']]],
  ['moule','Depuis la dernière bonne série : l’outillage',[['non','Rien'],['maint','Changement ou réaffûtage'],['mont','Remontage']]],
  ['machine','Depuis la dernière bonne série : la machine',[['non','Rien'],['oui','Intervention, périphérique ou réglage changé']]],
@@ -84,7 +84,7 @@ const RULES=[
  [s=>s.empr==='une'||s.empr==='plusieurs',{moule:2,mat:-2,methode:-1},'Défaut limité à certaines empreintes : la matière et les réglages touchent toutes les empreintes de la même façon. Regarder d’abord le moule de ces empreintes (évents, seuils, régulation, usure).'],
  [s=>s.empr==='toutes',{mat:1,methode:1,machine:1},'Toutes les empreintes : cause commune, matière, réglage, machine ou thermique globale.'],
  [s=>s.repet==='toujours',{moule:1,methode:1},'Défaut répétable à chaque cycle : cause stable (moule, réglage, thermique), pas un aléa matière.'],
- [s=>s.repet==='bouffees',{mat:2,milieu:1,machine:1},'Par bouffées : lot, humidité, temps de séjour ou périphérique (séchoir, régulateur). Chercher ce qui varie dans le temps.'],
+ [s=>s.repet==='bouffees',{mat:2,milieu:1,machine:1},'Par moulée : lot, humidité, temps de séjour ou périphérique (séchoir, régulateur). Chercher ce qui varie dans le temps.'],
  [s=>s.repet==='rare',{mat:1,machine:1,mo:1},'Un cycle sur n : dosage instable, clapet, alimentation ou geste opérateur.'],
  [s=>s.lot==='nouveau',{mat:3},'Nouveau lot depuis la dernière bonne série : contrôler le lot avant tout réglage (certificat, rhéologie ou fluidité, humidité, date).'],
  [s=>s.lot==='meme',{mat:-1},'Même lot que la bonne série : la matière reste possible (stockage, humidité) mais n’est plus la première piste.'],

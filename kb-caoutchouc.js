@@ -5,9 +5,9 @@ window.SIM_CFG={
  sector:'caoutchouc',press:'Presse C4',
  params:[
   {id:'p',n:'Pression d’injection dynamique',u:'bar',c:200,tol:10,s:2,dec:0},
-  {id:'pot',n:'Température du pot d’injection',u:'°C',c:70.3,tol:3,s:.4,dec:1},
-  {id:'bcr',n:'Température des busettes BCR',u:'°C',c:85.4,tol:3,s:.5,dec:1},
-  {id:'mo',n:'Température moule plateau fixe',u:'°C',c:180,tol:5,s:.5,dec:1},
+  {id:'pot',n:'Température du pot d’injection',u:'°C',c:70,tol:3,s:.4,dec:0},
+  {id:'bcr',n:'Température des busettes BCR',u:'°C',c:85,tol:3,s:.5,dec:0},
+  {id:'mo',n:'Température moule plateau fixe',u:'°C',c:180,tol:5,s:.5,dec:0},
   {id:'vu',n:'Temps de vulcanisation',u:'s',c:360,tol:15,s:1.5,dec:0}],
  kb:{
   p:{up:[
