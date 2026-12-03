@@ -1,10 +1,10 @@
 (function(root){
-  // Grille « Offres 2026 » (plaquette du 1er novembre 2026), tarifs indicatifs HT à confirmer par devis :
-  // VP Expert : pilote de mise en place 8 900 € (6 à 8 semaines indicatives), puis abonnement par site dès 300 €/mois (paliers 300 / 450 / 600 / 800 € selon le parc, voir PRICE_TIERS) selon résultat et périmètre ;
+  // Grille tarifaire V11 (1er décembre 2026, remplace « Offres 2026 » du 1er novembre), tarifs indicatifs HT à confirmer par devis :
+  // VP Expert : forfait initial 11 900 € au prix de lancement (clients 1 à 3, 14 900 € ensuite), 6 à 8 semaines indicatives, puis abonnement 490 €/mois par site jusqu'à 20 presses comparables ; au-delà, sur devis (estimé ici par tranche de 20 presses, voir PRICE_TIERS) ;
   // VP Scan : diagnostic de départ inclus dans VP Expert, sans facturation séparée (décision du 24/11/2026, ancien forfait 4 900 €) ;
-  // VP Predict : pilote connecté dès 15 000 € sur 1 à 3 presses (sous réserve de faisabilité), puis option dès 150 €/presse/mois en complément de l'abonnement VP Expert ; pas de part variable.
+  // VP Predict : extension 5 900 € au prix de lancement (7 900 € ensuite), raccordement de 1 à 3 presses après validation technique ; puis abonnement VP Predict dès 990 €/mois (1 à 3 presses, +100 €/mois par presse dès la 4e), qui remplace l'abonnement VP Expert du site (Expert inclus, aucune double facturation) : surcoût modélisé = 990 − 490 = 500 €/mois + 100 €/presse au-delà de 3 ; pas de part variable.
   // Matériel, licences tierces et raccordements spécifiques chiffrés séparément ; aucun avoir chiffré sur le pilote (un avoir éventuel serait précisé dans la proposition) ; aides étudiées au cas par cas.
-  const PREDICT_PRICE=150,PREDICT_PRICE_11=150,PREDICT_SITE=0,PREDICT_MIN=1,PREDICT_DEFAULT=3,PREDICT_SUCCESS=0,PILOT_BASE=15000,PILOT_PER=0,PILOT_CREDIT=0,EXT_BASE=0,EXT_PER=0,SCAN_PRICE=0,EXPERT_PILOT=8900,EXPERT_SITE=300,FOCUS_EXP=.5;
+  const PREDICT_PRICE=100,PREDICT_PRICE_11=100,PREDICT_SITE=500,PREDICT_INCL=3,PREDICT_MIN=1,PREDICT_DEFAULT=3,PREDICT_SUCCESS=0,PILOT_BASE=5900,PILOT_PER=0,PILOT_CREDIT=0,EXT_BASE=0,EXT_PER=0,SCAN_PRICE=0,EXPERT_PILOT=11900,EXPERT_SITE=490,FOCUS_EXP=.5;
   // Pack Usine retiré de la grille publique (sur devis pour les groupes) : constantes conservées, non utilisées.
   const PACK=[{add:18000,cap:12},{add:24000,cap:25},{add:30000,cap:40}],PACK_C=[{add:18000,cap:8},{add:24000,cap:20},{add:30000,cap:32}],PACK_EXTRA=100;
   const defaults={
@@ -14,7 +14,7 @@
     costMode:'euros',scrapCost:200000,scrapRate:3,productionCost:7000000,avoidable:60,
     targetTech:25,targetOrg:15,targetProc:20,targetChange:70,targetPerformance:94,targetQuality:20,
     addressTech:40,addressOrg:25,addressProc:70,addressChange:40,addressPerf:60,addressQuality:60,
-    financeMode:'benchmark',caHour:null,contribution:80,revenue:6000000,margin:45,monetization:60,investment:8900,internalCost:6000,annualCost:3600,priceAuto:true,startMonth:3,rampMonths:6,
+    financeMode:'benchmark',caHour:null,contribution:80,revenue:6000000,margin:45,monetization:60,investment:11900,internalCost:6000,annualCost:5880,priceAuto:true,startMonth:3,rampMonths:6,
     offer:'option',diagHours:30,techRate:45,targetDiag:30,aidPilot:false,entry:'direct',predictFocus:'critiques',scenario:'prudent',connMode:'none',c77:null,c63:null,c0:null,dataStatus:'illustrative',siteRotation:'unknown',siteCauses:'unknown',siteRejects:'unknown',tonnage:null
   };
   // Repères terrain : CA / heure de fonctionnement presse, données réelles transmises par un expert plasturgie partenaire (2 sites de plasturgie, avec accord).
@@ -28,13 +28,13 @@
   const BENCH_CA=[80,95,120,140];
   const TON_CA=[24, 27, 33, 33, 36, 36, 48, 44, 48, 59, 59, 75, 75, 83, 83, 98, 98, 124, 124, 149, 149, 176, 224];
   function benchmarkCA(presses,tonnage){if(Array.isArray(tonnage)){let n=0,t=0;tonnage.forEach((k,i)=>{k=+k||0;n+=k;t+=k*(TON_CA[i]||0);});if(n>0)return t/n;}let w=0,t=0;presses.forEach((p,i)=>{const h=(+p.n||0)*(+p.h||0);w+=h;t+=h*(BENCH_CA[i]??BENCH_CA.at(-1));});return w>0?t/w:null;}
-  // Tarif VP Expert par tranche de presses (plasturgie) — business plan v5.2
-  // Paliers d'abonnement VP Expert par site (hypothèse Vella Partners du 1er novembre 2026, cohérente avec « dès 300 € HT / mois » de la plaquette) : 300 / 450 / 600 / 800 € HT par mois selon le nombre de presses du site.
-  const PRICE_TIERS=[{max:6,monthly:300,price:3600,label:'jusqu’à 6 presses · 300 € HT par mois'},{max:12,monthly:450,price:5400,label:'7 à 12 presses · 450 € HT par mois'},{max:25,monthly:600,price:7200,label:'13 à 25 presses · 600 € HT par mois'},{max:Infinity,monthly:800,price:9600,label:'plus de 25 presses · 800 € HT par mois'}];
+  // Tarif VP Expert par site (plasturgie et caoutchouc) — grille V11
+  // Abonnement VP Expert par site (grille V11 du 1er décembre 2026) : 490 € HT par mois jusqu'à 20 presses comparables. Au-delà de 20 presses, la grille renvoie au devis : estimation prudente par tranche de 20 presses (2 × ou 3 × 490 €), signalée comme telle.
+  const PRICE_TIERS=[{max:20,monthly:490,price:5880,label:'jusqu’à 20 presses comparables · 490 € HT par mois'},{max:40,monthly:980,price:11760,label:'21 à 40 presses · sur devis, estimé à 2 × 490 € HT par mois'},{max:Infinity,monthly:1470,price:17640,label:'plus de 40 presses · sur devis, estimé à 3 × 490 € HT par mois'}];
   const PRICE_TIERS_C=PRICE_TIERS;
   function priceTier(n,act){return (act==='caoutchouc'?PRICE_TIERS_C:PRICE_TIERS).find(t=>n<=t.max);}
   const scenarioFactors={prudent:.5,central:.75,cible:1};
-  const MODEL_VERSION='VP-PUBLIC-2026-11-01-R2';
+  const MODEL_VERSION='VP-PUBLIC-2026-12-03-V11';
   const ASSUMPTIONS_ID='base-depot-principal-20-60-illustrative';
   function calculate(s){
     if(!s||typeof s!=='object'||Array.isArray(s)||!Array.isArray(s.presses)||!s.presses.length||s.presses.some(p=>!p||typeof p!=='object'||Array.isArray(p)))return {errors:['Structure des données invalide : renseigner le parc de presses.']};
@@ -125,7 +125,7 @@
       const rp=rows.find(r=>r.name==='Aléas process'),rt=rows.find(r=>r.name==='Aléas techniques');
       const predH=((procH-(rp?rp.addressable:0))*.30+(techH-(rt?rt.addressable:0))*.10)*lossShare*f;
       const scrap=remaining*.25*lossShare*f,energy=1000*k*f,other=(P===null||contribution===null)?0:predH*P*Q*contribution*s.monetization/100,grossC=scrap+energy+other,ti=(RUB?PRICE_TIERS_C:PRICE_TIERS).findIndex(t=>n<=t.max),pk=(RUB?PACK_C:PACK)[Math.max(0,Math.min(2,ti-1))],isPack=false,extra=0,billed=k>0?Math.max(PREDICT_MIN,k):0;
-      const aboFixed=k>0?12*(PREDICT_SITE+PREDICT_PRICE*billed):0,aboVar=k>0?PREDICT_SUCCESS*scrap:0,abo=aboFixed+aboVar;
+      const aboFixed=k>0?12*(PREDICT_SITE+PREDICT_PRICE*Math.max(0,billed-PREDICT_INCL)):0,aboVar=k>0?PREDICT_SUCCESS*scrap:0,abo=aboFixed+aboVar;
       const pilotN=Math.min(k,3),pocBase=k>0?PILOT_BASE+PILOT_PER*pilotN:0,ext=k>pilotN?EXT_BASE+EXT_PER*(k-pilotN):0;
       const aidAll=aidOf(scan+pocBase),aidScan=Math.min(aidAll,.5*scan),aid=aidAll-aidScan,poc=pocBase-aid;
       const credit=k>0?Math.min(aboFixed,PILOT_CREDIT*pocBase):0;
@@ -149,7 +149,7 @@
     if(benchCA!==null&&s.financeMode==='derived'&&caHourUsed!==null&&(caHourUsed>1.6*benchCA||caHourUsed<0.5*benchCA))warnings.push(`Votre CA par heure de fonctionnement ressort à ${Math.round(caHourUsed)} €/h, loin du repère terrain (≈ ${Math.round(benchCA)} €/h pour ce parc). Vérifiez que le CA et les heures portent sur le même périmètre.`);
     if(gross!==null&&s.annualCost>0&&gross/s.annualCost<2)warnings.push(`Le gain brut ne représente que ${(gross/s.annualCost).toFixed(1)} fois l’abonnement annuel. Vella Partners ne propose l’abonnement que si le gain mesuré atteint au moins 2 fois son prix annuel.`);
     if(conn&&conn.pack&&grossAll/costAll<2)warnings.push(`Le Pack Usine rapporte ${(grossAll/costAll).toFixed(1)} fois son prix, sous le seuil de 2 fois.`);
-    if(conn&&!conn.pack&&conn.ratio!==null&&conn.ratio<2)warnings.push(`VP Predict rapporte ${conn.ratio.toFixed(1)} fois son abonnement, sous le seuil de 2 fois : ${conn.k>PREDICT_MIN?'réduisez le périmètre aux presses critiques (forte valeur horaire, rebuts coûteux, dérives fréquentes)':'le pilote doit d’abord confirmer que ces presses concentrent bien les pertes'}. Sans gain mesuré d’au moins 2 fois, l’abonnement VP Predict ne démarre pas.`);
+    if(conn&&!conn.pack&&conn.ratio!==null&&conn.ratio<2)warnings.push(`VP Predict rapporte ${conn.ratio.toFixed(1)} fois son surcoût d’abonnement, sous le seuil de 2 fois : ${conn.k>PREDICT_MIN?'réduisez le périmètre aux presses critiques (forte valeur horaire, rebuts coûteux, dérives fréquentes)':'le pilote doit d’abord confirmer que ces presses concentrent bien les pertes'}. Sans gain mesuré d’au moins 2 fois, l’abonnement VP Predict ne démarre pas.`);
     if(conn&&conn.focus)warnings.push(`Les ${conn.k} presses sous VP Predict sont supposées porter ${Math.round(conn.lossShare*100)} % des pertes restantes (choix des presses les plus critiques), et non ${Math.round(conn.share*100)} % : hypothèse à vérifier au pilote, sur vos relevés de rebuts par presse.`);
     
     if(gross===null)warnings.push('Données économiques incomplètes : aucun retour sur investissement global n’est affiché.');
@@ -160,6 +160,6 @@
     return result;
   }
   const labels={tech:'Aléas techniques',org:'Aléas organisationnels',proc:'Aléas process',reject:'Rebuts en pièces',avoidable:'Part de coût évitable',targetTech:'Réduction des aléas techniques',targetOrg:'Réduction des aléas organisationnels',targetProc:'Réduction des aléas process',targetQuality:'Réduction du coût évitable des rebuts',addressTech:'Part adressable technique',addressOrg:'Part adressable organisation',addressProc:'Part adressable process',addressChange:'Part adressable changements',addressPerf:'Part adressable performance',addressQuality:'Part adressable qualité',monetization:'Capacité commercialisable'};
-  root.VellaCalc={MODEL_VERSION,ASSUMPTIONS_ID,EXPERT_PILOT,EXPERT_SITE,PREDICT_PRICE_11,PREDICT_MIN,PREDICT_SUCCESS,PILOT_CREDIT,EXT_BASE,EXT_PER,SCAN_PRICE,FOCUS_EXP,defaultsC,PRICE_TIERS_C,PRICE_TIERS,priceTier,BENCH_CA,TON_CA,benchmarkCA,defaults,PACK,PACK_C,PREDICT_PRICE,PREDICT_SITE,PILOT_BASE,PILOT_PER,calculate,scenarioFactors,labels};
+  root.VellaCalc={MODEL_VERSION,ASSUMPTIONS_ID,EXPERT_PILOT,EXPERT_SITE,PREDICT_PRICE_11,PREDICT_INCL,PREDICT_MIN,PREDICT_SUCCESS,PILOT_CREDIT,EXT_BASE,EXT_PER,SCAN_PRICE,FOCUS_EXP,defaultsC,PRICE_TIERS_C,PRICE_TIERS,priceTier,BENCH_CA,TON_CA,benchmarkCA,defaults,PACK,PACK_C,PREDICT_PRICE,PREDICT_SITE,PILOT_BASE,PILOT_PER,calculate,scenarioFactors,labels};
   if(typeof module!=='undefined')module.exports=root.VellaCalc;
 })(typeof window!=='undefined'?window:globalThis);
