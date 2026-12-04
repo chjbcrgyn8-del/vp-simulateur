@@ -154,3 +154,14 @@ html body .top .tabs.sector .seclab{color:#8e6a24!important;background:transpare
 /* Pied de page sombre des pages simulateur : texte crème */
 footer .vp-brand,footer .vp-brand *{color:#f3eee4!important}
 footer .vp-brand .vp-brand-name>span{color:rgba(243,238,228,.6)!important}
+
+/* Pages secteur : héro sombre et marque en pied, texte crème */
+.sx-hero{background:#0e1a33!important;color:#f3eee4!important}
+.sx-hero h1,.sx-hero h2,.sx-hero h3{color:#f3eee4!important}
+.sx-hero p,.sx-hero li,.sx-hero span,.sx-hero small{color:rgba(243,238,228,.82)!important}
+.sx-hero .vp-brand,.sx-hero .vp-brand *{color:#f3eee4!important}
+.sx-hero .vp-brand .vp-brand-symbol>span{color:#d9b36a!important}
+.sx-hero .vp-brand .vp-brand-name>span{color:rgba(243,238,228,.6)!important}
+.sitefoot .vp-brand,.sitefoot .vp-brand *,.sitefoot .brand,.sitefoot .brand *{color:#f3eee4!important}
+.sitefoot .vp-brand .vp-brand-symbol>span{color:#d9b36a!important}
+.sitefoot .vp-brand .vp-brand-name>span{color:rgba(243,238,228,.6)!important}
