@@ -1,3 +1,5 @@
+> **Mise à jour (décembre 2026) — simulateur VP.** Direction retenue : variante A « Plaquette » (vp-refonte-a.css), chargée en dernier sur le hub, les pages presse, machine et secteurs. Crème #f3eee4, navy #0e1a33, or #b68a3c ; titres en Fraunces (mot clé en italique or), texte Inter, libellés IBM Plex Mono. Cette note remplace les tokens sombres ci-dessous pour le simulateur uniquement ; les autres pages (VP Expert) gardent le style décrit plus bas.
+
  # VP Expert — design de la refonte
 
  Interface d’atelier, quatre métiers et quatre étapes. Inspiration fournie : fond presque noir, titres blancs sans empattement, accent violet, larges respirations. Ne reprendre ni texte ni illustration NFT.

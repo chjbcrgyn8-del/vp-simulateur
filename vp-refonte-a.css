@@ -1,0 +1,156 @@
+/* Refonte simulateurs · variante A « Plaquette »
+   Crème, navy profond, or. Titres serif (Fraunces), texte Inter, libellés IBM Plex Mono.
+   Chargée en dernier sur les pages du simulateur, de la garde et des secteurs.
+   Aucune logique touchée : uniquement tokens, typographie et surfaces. */
+
+@font-face{font-family:'Fraunces';src:url('fonts/fraunces-normal-400-latin.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('fonts/fraunces-italic-400-latin.woff2') format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
+
+:root{
+  --bg:#f3eee4;
+  --panel:#fdfbf6;
+  --ink:#0e1a33;
+  --muted:#5d6577;
+  --line:#e4dccb;
+  --line2:#d6ccb6;
+  --navy:#0e1a33;
+  --night:#0e1a33;
+  --night2:#16284d;
+  --accent:#8e6a24;
+  --gold:#b68a3c;
+  --gold2:#d9b36a;
+  --orange:#b68a3c;
+  --copper:#b68a3c;
+  --soft:#efe9dc;
+  --good:#2d6a4f;  --goodbg:#e6efe8;
+  --warn:#8e6a24;  --warnbg:#f7efdc;
+  --bad:#9a3b2e;   --badbg:#f6e6e1;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --serif:'Fraunces',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:12px;--r-lg:16px;
+  --shadow:0 1px 2px rgba(14,26,51,.04),0 14px 34px -20px rgba(14,26,51,.22);
+  --shadow-lg:0 2px 6px rgba(14,26,51,.05),0 30px 60px -30px rgba(14,26,51,.35);
+  --hair:rgba(14,26,51,.1);
+}
+
+html,body{background:var(--bg)!important;color:var(--ink)}
+body{background-image:radial-gradient(1200px 600px at 85% -10%,rgba(182,138,60,.12),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(14,26,51,.06),transparent 60%)!important;background-attachment:fixed;font-family:var(--font);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(182,138,60,.3)}
+
+/* Titres : serif, graisse fine, mot clé en italique or */
+h1,h2,h3,h4,.brand,.g-intro h2,.sx-hero h1{font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.02em!important;color:var(--ink)!important;line-height:1.08!important}
+h1 em,h2 em,h3 em,h1 span.em,h2 span.accent{font-style:italic;color:var(--gold)}
+h2::after{background:var(--gold)!important}
+
+/* Libellés techniques : mono, capitales espacées */
+.g-step .n,.g-keys kbd,.stepcount,.cyc,.k,.eyebrow,.seclab,.g-tag,.pname,.g-chip{font-family:var(--mono)!important}
+.eyebrow,.k{color:var(--gold)!important;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+
+/* En-tête */
+.top,header.g-top,.g-top{background:rgba(243,238,228,.86)!important;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:none!important}
+.brand,.vp-brand-name{color:var(--ink)!important}
+.vp-brand-name>span{color:var(--muted)!important}
+.vp-brand-symbol{color:var(--ink)!important}
+.vp-brand-symbol span{color:var(--gold)!important}
+.tabs a,.g-util a,.menu a{color:var(--muted)!important;border-radius:999px;transition:background .2s,color .2s}
+.tabs a:hover,.g-util a:hover,.menu a:hover{color:var(--ink)!important;background:rgba(14,26,51,.05)}
+.tabs a[aria-current="page"],.tabs a.on{background:var(--ink)!important;color:#f3eee4!important}
+.tabs.sector,.sector{border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+
+/* Sélecteur de langue et boutons */
+.btn,button.btn,.g-reset,.opts button,.choice{border-radius:999px!important;font-family:var(--font)}
+.btn.primary,.vpx.vpp,#drift,#drift2,.sbar .btn.primary,.hhero .btn.primary{background:var(--ink)!important;color:#f3eee4!important;border:1px solid var(--ink)!important}
+.btn.primary:hover,#drift:hover,#drift2:hover{background:var(--night2)!important}
+.btn.ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line2)!important}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold)!important;outline-offset:2px}
+
+/* Console du simulateur : bandeau navy à filets dorés */
+.sbar{background:linear-gradient(100deg,#0e1a33 0%,#16284d 70%,#1d3260 100%)!important;color:#f3eee4!important;border-radius:var(--r-lg) var(--r-lg) 0 0;position:relative;overflow:hidden;border-bottom:1px solid rgba(217,179,106,.35)!important}
+.sbar::after{content:'';position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(rgba(217,179,106,.22),transparent 70%);pointer-events:none}
+.sbar>*{position:relative;z-index:1}
+.sbar .pname{color:#f3eee4!important;font-family:var(--font)!important;font-weight:600;letter-spacing:0}
+.sbar .cyc{color:rgba(243,238,228,.7)}
+.sbar .cyc b{color:var(--gold2)}
+.sbar .btn.primary{background:var(--gold2)!important;color:var(--ink)!important;border-color:var(--gold2)!important}
+
+.console,.chartcard,.side,.histo,.seuils,.tiles>*,.dossier,.card,.panel,.box,.tipbox,.offer{background:var(--panel)!important;border-color:var(--line)!important;border-radius:var(--r-lg)}
+.console{box-shadow:var(--shadow-lg);border:1px solid var(--line);overflow:hidden}
+.chartcard{background:linear-gradient(180deg,#fdfbf6,#faf6ec)!important}
+.chead h2{font-size:26px}
+.seuils{border:none!important;border-bottom:1px solid var(--line)!important;background:#faf7f0!important;border-radius:0!important}
+.seuils summary{font-family:var(--font);color:var(--muted)}
+
+/* Paramètres suivis : cartes compactes avec filet or quand actives */
+.tiles button,.tiles .tile,.tiles>*{transition:transform .2s,box-shadow .2s,border-color .2s}
+.tiles button:hover,.tiles .tile:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.tiles [aria-pressed="true"],.tiles .on,.tiles .active{border-color:var(--gold)!important;box-shadow:inset 0 2px 0 var(--gold)}
+
+/* Textes secondaires et légendes */
+.sl,.legal,.duo,.g-hint,.g-intro-note,.g-foot,.lk,.g-leg,.g-keys{color:var(--muted)!important}
+.legal{font-size:13px}
+.legend li{color:var(--muted)}
+.l-ref{background:var(--ink)!important}
+.l-tol{border-color:var(--bad)!important}
+.l-ew{background:var(--gold)!important}
+
+/* Hub : rail, secteurs, cartes */
+.g-rail{background:transparent!important;border-right:1px solid var(--line)}
+.g-sect li,.g-sect a,.g-sect button{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:var(--r-lg)!important;transition:transform .2s,box-shadow .2s,border-color .2s}
+.g-sect li:hover,.g-sect a:hover,.g-sect button:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--gold)!important}
+.g-cards>*{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:var(--r-lg)!important;box-shadow:var(--shadow)}
+.g-empty,.g-intro{color:var(--ink)}
+.g-hero{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.g-foot{border-top:1px solid var(--line)}
+.dot{background:var(--good)}.dot.cand{background:var(--gold)}
+
+/* Tableaux, sections, pieds */
+table{border-color:var(--line)}
+th{font-family:var(--mono);font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+details summary{cursor:pointer}
+footer,.foot{border-top:1px solid var(--line);color:var(--muted)}
+
+/* Bloc « suite » : dossier chiffré */
+.histo h2,.duo a,.g-more summary b{color:var(--ink)}
+.duo a{color:var(--accent);text-decoration-color:var(--gold2)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:760px){
+  h1{font-size:34px!important}
+  .sbar{border-radius:var(--r) var(--r) 0 0}
+}
+
+/* Contraste sur fond clair : textes blancs ou translucides hérités du thème sombre */
+.vp-brand,.vp-brand .vp-brand-symbol,.vp-brand .vp-brand-name,.vp-brand .vp-brand-name b{color:var(--ink)!important}
+.vp-brand .vp-brand-symbol>span{color:var(--gold)!important}
+.vp-brand .vp-brand-name>span{color:var(--muted)!important}
+.g-tag,.sub,.g-hint,.g-foot,kbd,.g-keys *{color:var(--muted)!important}
+kbd{color:var(--ink)!important;background:var(--panel)!important;border:1px solid var(--line2)!important;border-radius:6px}
+.num,.n{color:var(--accent)!important;font-family:var(--mono)!important;font-weight:500}
+.g-rail b,.g-rail strong,.g-rail p,.g-rail span,.g-rail small,.g-main b,.g-intro b,.g-intro p,.g-hint b{color:var(--ink)!important}
+.g-rail p,.g-intro p,.g-rail small{color:var(--muted)!important}
+.g-rail .sub,.g-rail .n{color:var(--muted)!important}
+
+.g-tag b,.g-tag strong{color:var(--ink)!important;font-weight:600}
+h2 span,.g-intro h2 span{color:var(--gold)!important;font-style:italic}
+.g-intro p b,.g-main p b{color:var(--ink)!important}
+.vl b,.vl{color:#f3eee4!important}
+
+/* Bandeau et en-tête : crème sur toutes les pages du simulateur */
+html body .vp-langbar{background:var(--ink)!important;border-bottom:1px solid rgba(217,179,106,.25)!important}
+html body header.top{background:rgba(243,238,228,.92)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(10px)}
+html body header.top .vp-brand,html body header.top .vp-brand *{color:var(--ink)!important}
+html body header.top .vp-brand .vp-brand-name>span{color:var(--muted)!important}
+html body header.top a{color:var(--muted)}
+html body header.top a[aria-current="page"],html body header.top .on{color:var(--ink)!important}
+html body header.top nav a,html body header.top .menu a,html body header.top .g-util a,html body header.top .tabs a{color:var(--ink)!important;opacity:1}
+html body .top .tabs.sector{background:var(--panel)!important;border:1px solid var(--line2)!important}
+.sbar .btn:not(.primary),.sbar button:not(.primary){background:transparent!important;color:rgba(243,238,228,.85)!important;border:1px solid rgba(243,238,228,.28)!important}
+.sbar .btn:disabled,.sbar button:disabled{opacity:.55}
+html body .top .tabs.sector a[aria-current="page"]{background:#0e1a33!important;color:#f3eee4!important;border-color:#0e1a33!important;box-shadow:none!important}
+html body .top .tabs.sector a:not([aria-current]){background:transparent!important;color:#5d6577!important}
+html body .top .tabs.sector .seclab{color:#8e6a24!important;background:transparent!important}
+/* Pied de page sombre des pages simulateur : texte crème */
+footer .vp-brand,footer .vp-brand *{color:#f3eee4!important}
+footer .vp-brand .vp-brand-name>span{color:rgba(243,238,228,.6)!important}

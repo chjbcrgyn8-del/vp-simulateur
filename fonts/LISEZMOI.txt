@@ -1,8 +1,9 @@
 Polices hébergées sur le site : aucune requête vers un service tiers.
 
 - Geist — © The Geist Project Authors (Vercel), licence SIL Open Font License 1.1 (https://openfontlicense.org) : titres et texte courant
+- Fraunces — © The Fraunces Project Authors, licence SIL Open Font License 1.1 : titres du simulateur (graisse normale et italique, fichiers fraunces-normal-400 et fraunces-italic-400)
 - IBM Plex Mono — © IBM Corp., licence SIL Open Font License 1.1 : petits libellés techniques
 
-Sous-ensembles latin et latin étendu au format WOFF2, obtenus depuis Google Fonts le 4 novembre 2026. Le texte de la licence OFL 1.1 est joint (OFL.txt).
+Sous-ensembles latin et latin étendu au format WOFF2, obtenus depuis Google Fonts le 4 novembre 2026 (Fraunces : décembre 2026). Le texte de la licence OFL 1.1 est joint (OFL.txt).
 
 Switzer et General Sans (Fontshare) ne sont plus utilisées : Geist les remplace pour tout le texte (5 novembre 2026).
