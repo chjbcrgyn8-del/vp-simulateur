@@ -16,7 +16,7 @@ window.EXPERTISE=[
   causes:[
    {id:'clapet',vraie:true,l:"Usure du clapet anti-retour",d:"Le clapet ne ferme plus complètement : une partie de la matière remonte dans la vis pendant l'injection.",n:14,
     actions:[
-      {l:"Augmenter la course de dosage de 1,5 mm",d:"Compense la fuite pour tenir jusqu'à l'arrêt planifié.",ok:true,q:"matelas rétabli en 3 à 5 cycles, aucune perte de production",n:10},
+      {l:"Compenser la course de dosage, dans la limite de 10 % de la fiche de réglage",d:"Mesure provisoire en attendant le remplacement du clapet. Entre 10 et 20 % : dérogation et bon d'intervention.",ok:true,q:"matelas rétabli en 3 à 5 cycles ; remplacement du clapet à planifier avec la maintenance",n:10},
       {l:"Augmenter la contre-pression de 10 bar",d:"Densifie le dosage sans traiter la fuite.",ok:false,q:"accélère l'usure de l'ensemble vis-clapet",n:4}]},
    {id:'temp',l:"Température matière trop élevée",d:"Une matière plus fluide s'écoule davantage à travers les jeux.",n:5,
     actions:[

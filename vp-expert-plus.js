@@ -124,7 +124,10 @@ const TESTS=[
  [/atelier|stockage|ambiance|milieu/,'Relever température et humidité d’atelier et de stockage, comparer au démarrage de la bonne série.','Écart marqué : remise en température de la matière avant essai.']
 ];
 const GEN=['Comparer la valeur réelle à la fiche, puis un seul changement, 20 cycles, retour arrière si sans effet.','Le défaut change de façon nette sur la série ; sinon l’hypothèse n’est pas étayée.'];
-const testFor=n=>{const t=norm(n);const r=TESTS.find(x=>x[0].test(t));return r?[r[1],r[2]]:GEN};
+/* Injection plastique : couples cause-test relevés comme inadaptés (attribution par mot-clé, dossier du 15 décembre 2026, annexe A).
+   Test générique affiché en attendant la relecture de l’expert plasturgie partenaire. */
+const GEN_TP=['epaisseur de paroi','commutation irreguliere','temps de dosage irregulier','temps de cycle irregulier','temps de remplissage irregulier','depots ou agent de demoulage','usure de la vis ou du clapet','temperature masse matiere trop','contre-pression trop faible','air comprime instable','etuvage trop long','eau de refroidissement instable','rupture de cycle','trop elevee au passage du seuil','probleme de bloc chaud','goutte froide non piegee','vitesse de rotation de vis','taux de broye','matiere polluee','produit agressif','manutention ou stockage','force de fermeture insuffisante'];
+const testFor=n=>{const t=norm(n);if(sector()==='TP'&&GEN_TP.some(x=>t.includes(x)))return GEN;const r=TESTS.find(x=>x[0].test(t));return r?[r[1],r[2]]:GEN};
 
 /* ---------- état ---------- */
 let api=null,X={},costs={};
