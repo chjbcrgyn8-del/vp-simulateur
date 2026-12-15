@@ -8,7 +8,7 @@ window.V21DEF={
 window.V21C=[
  {id:'humidite', n:'Séchage matière insuffisant (humidité du granulé)', m:'Matière', sig:{vis:-1, pre:-1, dos:1}, def:['argent','aspect','dimension'],
   clue:{lot:2, arret:1, prog:1, toutes:1},
-  ctrl:'Mesurer l’humidité du granulé à l’hygromètre et vérifier temps et température d’étuvage par rapport à la fiche matière.', who:'Opérateur ou régleur',
+  ctrl:'Mesurer l’humidité du granulé à l’analyseur d’humidité (thermobalance), contrôler le point de rosée du sécheur et vérifier temps et température d’étuvage par rapport à la fiche matière.', who:'Opérateur ou régleur',
   ko:'Humidité mesurée 0,09 % pour 0,02 % maximum sur la fiche matière : non conforme.', ok:'Humidité mesurée 0,01 % : conforme à la fiche matière.',
   act:'Étuver le lot selon la fiche matière avant de reprendre la production.', lim:'Ne pas compenser par un réglage de la presse : la matière humide se dégrade.', role:'Opérateur, sous contrôle du régleur', ver:'Absence de fils d’argent et pression d’injection revenue dans sa référence.'},
  {id:'clapet', n:'Clapet anti-retour usé (fuite en fin de vis)', m:'Matériel', sig:{mat:-1}, def:['retassure','incomplet','dimension'],

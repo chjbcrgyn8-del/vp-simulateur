@@ -18,7 +18,7 @@ window.VP_SECTEURS = {
       demo: 'gains.html', demoL: 'Chiffrer mes pertes · 3 min'
     },
     expert: {
-      statut: 'ok', statutL: 'Référentiel expert',
+      statut: 'cand', statutL: 'Référentiel en relecture',
       question: 'Que contrôler face à ce défaut, et dans quel ordre ?',
       fait: ['24 défauts, dont 20 reliés à une mesure', 'Causes classées, contrôles dans l’ordre', 'Retour au réglage d’origine si l’action échoue'],
       base: 'Référentiel construit avec notre expert injection, sources publiées',

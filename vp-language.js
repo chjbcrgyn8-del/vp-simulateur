@@ -112,7 +112,7 @@
     const id=++version, msg=bar.firstChild;
     if(next==='en'&&!dict){
       msg.textContent='Loading English…';
-      try{request||=fetch(new URL('vp-language-en.json?v=media2',source)).then(r=>{if(!r.ok)throw Error();return r.json()});const d=await request;if(!dict)prepare(d);}
+      try{request||=fetch(new URL('vp-language-en.json?v=media3',source)).then(r=>{if(!r.ok)throw Error();return r.json()});const d=await request;if(!dict)prepare(d);}
       catch{request=null;if(id===version)msg.textContent='English unavailable. Please try again.';return;}
     }
     if(id!==version)return;msg.textContent='';observer.disconnect();

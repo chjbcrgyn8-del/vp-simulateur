@@ -37,17 +37,17 @@ window.SIM_CFG={
     {l:'Point d’injection figé trop tôt : l’empreinte prend moins de matière',n:4,a:[{l:'Purger la buse et contrôler la température du seuil',n:3}]},
     {l:'Nouveau lot de matière de densité différente',n:3,a:[{l:'Comparer le lot au certificat matière',n:2}]}],
    down:[
-    {l:'Clapet anti-retour usé (fuite en fin de vis)',n:14,a:[{l:'Augmenter la course de dosage de 1,5 mm pour tenir jusqu’à l’arrêt planifié',n:10},{l:'Faire remplacer le clapet par la maintenance',n:8}]},
+    {l:'Clapet anti-retour usé (fuite en fin de vis)',n:14,a:[{l:'Compenser la course de dosage dans la limite de 10 % de la fiche de réglage (10 à 20 % : dérogation et bon d’intervention), le temps de faire remplacer le clapet',n:10},{l:'Faire remplacer le clapet par la maintenance',n:8}]},
     {l:'Température matière trop élevée',n:5,a:[{l:'Revenir aux températures de la recette',n:3}]},
     {l:'Alimentation matière irrégulière',n:3,a:[{l:'Contrôler le niveau de la trémie et purger',n:2}]}]},
   cyc:{up:[
     {l:'Refroidissement du moule insuffisant (débit ou groupe froid)',n:15,a:[{l:'Rétablir le débit du circuit : groupe froid et raccords rapides',n:11}]},
     {l:'Ralentissement du préhenseur ou de l’extraction',n:5,a:[{l:'Contrôler la pression d’air du préhenseur',n:3}]},
     {l:'Dosage plus long que le refroidissement',n:4,a:[{l:'Traiter la cause du dosage long (lot, broyé, chauffe)',n:3}]},
-    {l:'Démoulage difficile : la pièce colle',n:3,a:[{l:'Contrôler l’éjection et l’état des surfaces moulantes',n:2}]}],
+    {l:'Démoulage difficile : la pièce colle',n:3,a:[{l:'Contrôler l’éjection et l’état des surfaces moulantes',n:2}]},
+    {l:'Cycle interrompu : sécurité porte ou robot',n:3,a:[{l:'Contrôler la sécurité porte et la prise de pièce du robot',n:2}]}],
    down:[
-    {l:'Temps de refroidissement raccourci sans être tracé',n:8,a:[{l:'Revenir au temps de refroidissement de la recette',n:6}]},
-    {l:'Cycle interrompu : sécurité porte ou robot',n:3,a:[{l:'Contrôler la sécurité porte et la prise de pièce du robot',n:2}]}]},
+    {l:'Temps de refroidissement raccourci sans être tracé',n:8,a:[{l:'Revenir au temps de refroidissement de la recette',n:6}]}]},
   tma:{up:[
     {l:'Consigne de température modifiée sans être tracée',n:9,a:[{l:'Revenir à la consigne validée ; si la modification était justifiée, mettre à jour la fiche',n:7}]},
     {l:'Échauffement par cisaillement : vitesse de vis ou contre-pression trop haute',n:6,a:[{l:'Revenir à la vitesse de vis et à la contre-pression de la recette',n:4}]},
@@ -75,7 +75,7 @@ window.SIM_CFG={
     {l:'Clapet anti-retour usé',n:3,a:[{l:'Faire un test d’étanchéité du clapet en maintien',n:2}]}]}
  },
  checks:{
-  dos:['Humidité du granulé à l’hygromètre et température d’étuve','Numéro de lot et indice de fluidité du certificat','Taux de broyé et granulométrie en trémie','Intensité de chaque zone de chauffe du fourreau'],
+  dos:['Humidité du granulé à l’analyseur d’humidité, point de rosée et température d’étuve','Numéro de lot et indice de fluidité du certificat','Taux de broyé et granulométrie en trémie','Intensité de chaque zone de chauffe du fourreau'],
   pre:['Températures réelles du fourreau, zone par zone','Lot et humidité de la matière','Température réelle du moule au pyromètre','Propreté de la buse et des évents'],
   mat:['Test d’étanchéité du clapet en maintien','Course de dosage comparée à la fiche','Niveau et écoulement en trémie'],
   cyc:['Débit et température du groupe froid','Temps de dosage comparé au refroidissement','Temps de prise du robot ou du préhenseur'],

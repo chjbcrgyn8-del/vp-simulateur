@@ -5,7 +5,7 @@ var OU=[['meme','Toujours dans la même zone'],['seuil','Au niveau du seuil d’
 var QUAND=[['demar','Au démarrage'],['serie','En cours de série'],['maint','Après une intervention maintenance']];
 var FREQ=[['chaque','À chaque cycle'],['cycl','Cyclique'],['alea','Aléatoire']];
 var VIS=[['demoul','Visible dès le démoulage'],['apres','Apparaît après le démoulage (manipulation, stockage)'],['refroid','Apparaît après le refroidissement de la pièce']];
-/* Variante du QUAND pour un défaut détecté après fabrication (qualité, aval, client) : remarque C. Pletty */
+/* Variante du QUAND pour un défaut détecté après fabrication (qualité, aval, client) : remarque de l’expert plasturgie partenaire */
 var ETENDUE=[['tot','Sur la totalité de la série'],['partie','Sur une partie de la série']];
 var POSTFAB=['aval','qual','client'];
 var TERME=[['court','Court terme (changement de lot matière, fabrication, maintenance)'],['moyen','Moyen terme (dérive progressive)'],['long','Long terme (vieillissement)']];
