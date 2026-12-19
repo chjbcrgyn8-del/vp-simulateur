@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signature croisée · Vella Partners</title>
+<meta name="description" content="Page de relecture. Une dérive simulée sur une presse d’injection plastique fait bouger plusieurs mesures ; la signature croisée propose celle d’où tout part. Simulation pédagogique, valeurs illustratives.">
+<meta name="theme-color" content="#1b1e22">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Vella Partners">
+<meta property="og:title" content="Signature croisée · Vella Partners">
+<meta property="og:description" content="Page de relecture. Une dérive simulée fait bouger plusieurs mesures ; la signature croisée propose celle d’où tout part. Simulation pédagogique.">
+<!-- vp-pack: fonts.css?v=2 style.css sim2.css?v=10 vp-expert-app.css?v=4 vp-predict-app.css?v=1 premium.css?v=9 signature.css?v=2 industrie.css?v=5 ux.css?v=20261031-ts secteurs.css?v=4 rejeu.css?v=1 titres.css?v=1 pill.css?v=1 vp-brand.css vp-premium.css?v=2 -->
+<link rel="stylesheet" href="vp-pack-4b38b193.css?v=033b91f9">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<script src="secteur-choix.js?v=4"></script><link rel="preload" href="fonts/inter-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vp-refonte-a.css">
+<link rel="stylesheet" href="signature-croisee.css?v=1">
+</head>
+<body class="press">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Vella Partners, accueil"><span class="vp-brand"><span class="vp-brand-symbol">V<span>/</span>P</span><span class="vp-brand-name">Vella Partners<span>Diagnostic &amp; mémoire d’atelier</span></span></span></a>
+  <nav class="tabs sector" aria-label="Secteur"><span class="seclab">Secteur :</span><a href="presse.html" aria-current="page">Injection plastique</a><a href="presse-caoutchouc.html">Caoutchouc</a><a href="machine-decolletage.html">Décolletage</a><a href="machine-traitement-surface.html">Traitement de surface</a></nav><nav class="tabs menu" aria-label="Menu"><a href="index.html">Accueil</a><a href="presentation.html#offres">Nos offres</a><a href="index.html#secteurs">Secteurs</a><a href="savoir.html">Savoir technique</a></nav>
+
+</header>
+<main id="main" class="smain sgc-page">
+
+<section class="sgc-intro">
+  <a class="sgc-back" href="presse.html">← Simulateur presse</a>
+  <p class="sgc-k">VP Predict · injection plastique</p>
+  <h1>Remonter à l’origine, <em>pas au symptôme.</em></h1>
+  <p>Une même dérive fait bouger plusieurs mesures à la fois. Lancez un scénario : la signature croisée compare ce qui bouge à ce qui est attendu, puis propose la mesure d’où tout part.</p>
+  <span class="sgc-tag">Version de relecture · non reliée au menu</span>
+</section>
+
+<section class="sgc-console" aria-label="Console de la presse simulée">
+  <div class="sgc-bar">
+    <span class="sgc-pn">Presse 12 · moule M04</span>
+    <span class="sgc-cy" id="sgc-cycle">Cycle 0</span>
+    <span class="sgc-state" id="sgc-state"><i></i><span>Production stable</span></span>
+  </div>
+  <div class="sgc-pick">
+    <p class="sgc-lab">1. Choisissez la dérive à simuler</p>
+    <div class="sgc-scen" id="sgc-scen"></div>
+    <p class="sgc-lab">2. Lancez-la et regardez ce qui bouge</p>
+    <div class="sgc-acts">
+      <button class="sgc-btn is-primary" id="sgc-go" type="button">Lancer la dérive</button>
+      <button class="sgc-btn is-ghost" id="sgc-pause" type="button">Pause</button>
+    </div>
+  </div>
+</section>
+
+<section class="sgc-verdict" id="sgc-verdict" aria-live="polite" aria-label="Lecture de la signature croisée"></section>
+
+<section class="sgc-grp" aria-label="Les sept mesures de la presse">
+  <div class="sgc-hd"><h2>Sept mesures <em>de la presse</em></h2><p>Bande claire : variation technique (VT), la fluctuation normale. TP : tolérance processus.</p></div>
+  <div class="sgc-tiles" id="sgc-tiles-m"></div>
+</section>
+
+<section class="sgc-grp" aria-label="Les trois indicateurs résultants">
+  <div class="sgc-hd"><h2>Trois indicateurs <em>résultants</em></h2><p>Fournis par la presse. Ils aident à séparer la cause du symptôme.</p></div>
+  <div class="sgc-tiles is-three" id="sgc-tiles-i"></div>
+</section>
+
+<section class="sgc-grp" aria-label="Matrice de signature croisée">
+  <div class="sgc-hd"><h2>La signature, <em>case par case</em></h2><p>Extrait de trois scénarios. Case pleine : variation attendue et observée.</p></div>
+  <div class="sgc-mxwrap">
+    <div class="sgc-mx" id="sgc-mx"></div>
+    <div class="sgc-legend">
+      <span><i class="sgc-b-imp"></i>Dérive imposée (origine)</span>
+      <span><i class="sgc-b-ind"></i>Variation induite</span>
+      <span><i class="sgc-b-cons"></i>Dérive consécutive</span>
+      <span><i class="sgc-b-prop"></i>Dérive propagée</span>
+      <span><i class="is-aw"></i>Attendue, pas encore observée</span>
+    </div>
+  </div>
+</section>
+
+<section class="sgc-notes" aria-label="Limites de la page">
+  <p class="sgc-k">Ce que montre cette page, et ce qu’elle ne montre pas</p>
+  <p><b>Simulation pédagogique.</b> Les valeurs nominales, les amplitudes, les délais entre mesures et les plages des trois indicateurs sont illustratifs. Aucune presse n’est connectée.</p>
+  <p><b>Sens des variations.</b> Ils reprennent trois scénarios de la matrice de signature croisée préparée avec notre expert plasturgie partenaire, version de travail du 15 décembre 2026, à valider sur site. Le sens de variation du matelas reste à confirmer.</p>
+  <p><b>Seuils des sept mesures.</b> Variation technique et tolérance processus du même document de travail. Le temps de cycle n’a pas encore de tolérance processus.</p>
+  <p><b>Décomptes.</b> « 6 sur 6 » compare des sens de variation. Ce n’est pas une probabilité. L’outil propose, le régleur vérifie et décide.</p>
+</section>
+
+</main>
+<script src="signature-croisee-moteur.js?v=1"></script>
+<script src="signature-croisee.js?v=1"></script>
+<script src="typo.js?edition=2"></script>
+<script src="ux.js?v=20261029-ux"></script>
+<script src="vp-premium.js?v=1" defer></script>
+</body>
+</html>
