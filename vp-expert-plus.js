@@ -155,11 +155,26 @@ function drawOrient(){const s2=$('s2');if(!s2)return;let box=$('vpp-orient');if(
  +`<div class="vpp-or" id="vpp-orlines">${lines.length?`<b>Orientation</b><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><p class="vpp-fam">${Object.entries(fam).filter(([,v])=>v).sort((a,b)=>b[1]-a[1]).map(([f,v])=>`<span class="${v>0?'up':'down'}">${esc(f==='moule'&&(sector()==='DC'||sector()==='TS')?'Outillage':FAMLBL[f])} ${v>0?'+':''}${v}</span>`).join(' ')}</p><label class="vpp-tog"><input type="checkbox" id="vpp-apply" ${s.apply===false?'':'checked'}> Appliquer l’orientation à l’ordre des causes de l’étape suivante (l’ordre de l’expert reste visible dans le numéro d’origine)</label>`:'<span class="sl">Répondez pour voir l’orientation. Sans réponse, l’ordre reste celui du référentiel.</span>'}</div>`;}
 
 /* ---------- rendu 3 : cartes de causes (tests, badges, réordonnancement) ---------- */
+// Rank the full plastics candidate list before pagination or selection of the next open control.
+window.VPRankPlasticControls = function(candidates) {
+ if (!api || sector() !== 'TP' || st().apply === false) return;
+ const {fam, lines} = orient();
+ if (!lines.length) return;
+ const score = candidate => fam[famKey(candidate.z) || famKey(candidate.n)] || 0;
+ candidates.sort((left, right) => score(right) - score(left) || left.referenceRank - right.referenceRank);
+};
 function decorateCards(){const res=$('res');if(!res)return;const s=st(),{fam,lines}=orient();const apply=lines.length&&s.apply!==false;
  const cards=[...res.querySelectorAll('.cc')];
  cards.forEach(el=>{if(el.querySelector('.vpp-test'))return;const name=el.dataset.name||(el.querySelector('.ch b')||{}).textContent||'';const [t,a]=testFor(name);const p=document.createElement('p');p.className='vpp-test';p.innerHTML=`<b>Test qui tranche :</b> ${esc(t)} <i>Attendu si la cause est vraie :</i> ${esc(a)}`;const act=el.querySelector('.acts,.cst');if(act)el.insertBefore(p,act);else el.append(p)});
  const groups=new Map();cards.forEach(el=>{const p=el.parentElement;if(!groups.has(p))groups.set(p,[]);groups.get(p).push(el)});
  groups.forEach((list,parent)=>{list.forEach((el,i)=>{if(!el.dataset.vppRank)el.dataset.vppRank=String(i+1);const famTxt=(el.querySelector('.fam')||{}).textContent||'';const f=famKey(famTxt)||famKey(el.dataset.name||'');const sc=lines.length?(fam[f]||0):0;el.dataset.vppScore=String(sc);let b=el.querySelector('.vpp-badge');if(!b){b=document.createElement('span');b.className='vpp-badge';const h=el.querySelector('.ch b');if(h)h.append(b)}b.textContent=sc>0?'Orientation : plus probable':sc<0?'Orientation : moins probable':'';b.className='vpp-badge'+(sc>0?' up':sc<0?' down':'')});
+  if (sector() === 'TP' && list.every(el => el.hasAttribute('data-native-rank'))) {
+    list.forEach(el => {
+      const rank = el.querySelector('.rk');
+      if (rank && rank.textContent !== el.dataset.nativeRank) rank.title = 'Ordre du référentiel : ' + el.dataset.nativeRank;
+    });
+    return;
+  }
   if(!apply)return;
   const sorted=list.slice().sort((a,b)=>(Number(b.dataset.vppScore)-Number(a.dataset.vppScore))||(Number(a.dataset.vppRank)-Number(b.dataset.vppRank)));
   if(sorted.some((el,i)=>el!==list[i])){sorted.forEach(el=>parent.append(el));}
@@ -218,7 +233,7 @@ function drawAll(){if(!api)return;try{drawTwins();drawOrient();drawConclude();de
 function setDef(k){if(sector()==='TP'){const b=document.querySelector(`#defs button[data-def="${CSS.escape(k)}"]`);if(b){b.click();return}}api.S.def=k;api.render();}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!api)return;
  if(b.dataset.vppTwin){setDef(b.dataset.vppTwin);window.scrollTo({top:$('s2').offsetTop-20,behavior:'smooth'});return}
- const o=b.closest('[data-vpp-k]');if(o){const k=o.dataset.vppK,s=st();s[k]=s[k]===b.dataset.v?undefined:b.dataset.v;drawOrient();drawConclude();decorateCards();return}
+ const o=b.closest('[data-vpp-k]');if(o){const k=o.dataset.vppK,s=st();s[k]=s[k]===b.dataset.v?undefined:b.dataset.v;if(sector()==='TP')api.render();else{drawOrient();drawConclude();decorateCards()}return}
  if(b.id==='vpp-concl-btn'){st().concl=true;drawConclude();return}
  if(b.id==='vpp-trial-go'){writeTrial();return}});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='vpp-apply'){st().apply=el.checked;api.render();return}if(el.id==='vpp-level'){st().level=el.value;writeLevel();return}});
@@ -227,3 +242,4 @@ window.addEventListener('vp:enquete-render',()=>{api=api||window.VPExpertAPI;dra
 function boot(){api=window.VPExpertAPI;if(!api){setTimeout(boot,150);return}drawAll()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+

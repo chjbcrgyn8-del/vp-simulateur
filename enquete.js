@@ -132,7 +132,7 @@ function card(c,i,st,nx){const cf=CONF[c.id]||0;
  else if(st==='ok')act=`<div class="cst ok nv"><b>Contrôle conforme :</b> hypothèse non étayée par ce contrôle. <button type="button" class="lk" data-fix="${c.id}">Corriger la saisie</button></div>`;
  else if(st==='nv')act=`<div class="cst unv nv"><b>Non vérifié :</b> contrôle impossible, non réalisé ou non concluant. Aucune conclusion tirée : l’hypothèse reste à examiner. <button type="button" class="lk" data-fix="${c.id}">Corriger la saisie</button></div>`;
  else act=`<div class="acts nv"><button type="button" class="btn sm bnc" data-nc="${c.id}">Non conforme après contrôle</button><button type="button" class="btn ghost sm bok" data-ok="${c.id}">Conforme après contrôle</button><button type="button" class="btn ghost sm bnv" data-nv="${c.id}" title="Contrôle impossible, non réalisé ou non concluant : aucune conclusion n’est tirée">Non vérifié</button></div>`;
- return `<div class="cc${i===0?' best':''}${st==='ok'?' done':''}${st==='lock'?' lock':''}${st==='nc'?' found':''}${st==='nv'?' unver':''}${nx?' next':''}${c.rx?' rex':''}" data-id="${c.id}" data-name="${esc(c.n)}"><div class="ch"><span class="rk">${i+1}</span><b>${nx?'<span class="tg nxt nv">Contrôle suivant</span>':''}${esc(c.n)}${TAG[c.t]||''}${c.src==='add'?'<span class="tg add" title="Cause issue des tableaux de dépannage publiés, recoupée par Vella Partners. Relecture par l’expert plasturgie partenaire en cours.">Guide de dépannage</span>':''}${c.rx?'<span class="tg rex" title="Retour déclaré dans ce navigateur ; aucune validation experte et aucun bonus de classement">Retour d’expérience</span>':''}</b><span class="ind" title="Score de pertinence, pas une probabilité">${c.pct}<small> pts</small></span></div><div class="bar"><i style="width:${c.pct}%"></i></div><p><span class="fam">${esc(c.z)}</span> <b>Contrôle :</b> ${esc(c.ctl)}</p><p class="why">${whyText(c)}${cf?` · <b>Écart observé dans cette démonstration, cause non démontrée</b>`:''}</p>${act}</div>`;}
+ return `<div class="cc${i===0?' best':''}${st==='ok'?' done':''}${st==='lock'?' lock':''}${st==='nc'?' found':''}${st==='nv'?' unver':''}${nx?' next':''}${c.rx?' rex':''}" data-native-rank="${c.referenceRank}" data-id="${c.id}" data-name="${esc(c.n)}"><div class="ch"><span class="rk">${i+1}</span><b>${nx?'<span class="tg nxt nv">Contrôle suivant</span>':''}${esc(c.n)}${TAG[c.t]||''}${c.src==='add'?'<span class="tg add" title="Cause issue des tableaux de dépannage publiés, recoupée par Vella Partners. Relecture par l’expert plasturgie partenaire en cours.">Guide de dépannage</span>':''}${c.rx?'<span class="tg rex" title="Retour déclaré dans ce navigateur ; aucune validation experte et aucun bonus de classement">Retour d’expérience</span>':''}</b><span class="ind" title="Score de pertinence, pas une probabilité">${c.pct}<small> pts</small></span></div><div class="bar"><i style="width:${c.pct}%"></i></div><p><span class="fam">${esc(c.z)}</span> <b>Contrôle :</b> ${esc(c.ctl)}</p><p class="why">${whyText(c)}${cf?` · <b>Écart observé dans cette démonstration, cause non démontrée</b>`:''}</p>${act}</div>`;}
 function draw3(){
  const d=S.br==='derive';let h='',list;
  $('t3').textContent=d?'Origines à contrôler, dans l’ordre':'Mesures et causes à contrôler';
@@ -146,7 +146,18 @@ function draw3(){
   c.s=s});
  const tot=list.reduce((a,c)=>a+c.s,0)||1;list.forEach(c=>c.pct=Math.max(1,Math.round(c.s/tot*100)));
  list.sort((a,b)=>b.s-a.s||(CONF[b.id]||0)-(CONF[a.id]||0));
- const ans=['ou','quand','freq','terme','vis','etendue'].filter(k=>S[k]).length;
+ list.forEach((candidate, index) => { candidate.referenceRank = index + 1; });
+ if (window.VPRankPlasticControls) window.VPRankPlasticControls(list);
+ const contextLabels = d
+   ? {ou:'localisation', quand:'moment', freq:'fréquence', terme:'durée'}
+   : {ou:'localisation', quand:'moment', freq:'fréquence', terme:'durée', vis:'apparition', etendue:'partie de la série'};
+ const ans = Object.keys(contextLabels).filter(key => S[key]).length;
+ const missingLabels = Object.entries(contextLabels)
+   .filter(([key]) => !S[key] && document.querySelector('#qs [data-k="' + key + '"]'))
+   .map(([, label]) => label);
+ const missingMessage = 'Encore ' + (2 - ans) + (ans === 1 ? ' réponse connue' : ' réponses connues')
+   + ' pour classer les contrôles. Dans « Le contexte », renseignez au choix : ' + missingLabels.join(', ')
+   + '. Laissez toute information inconnue vide.';
  const K=KEY(),R=REC[K]||{},O=OK[K]||{};
  const stOf=c=>R[c.id]?'nc':O[c.id]?'ok':((NV[K]||{})[c.id]?'nv':'open');
  const nxi=list.findIndex(c=>stOf(c)==='open');
@@ -160,7 +171,7 @@ function draw3(){
  }
  if(ans>=2&&list.length&&Object.keys(NV[K]||{}).length)head+=`<p class="sl nv unvn"><b>${Object.keys(NV[K]||{}).length} contrôle${Object.keys(NV[K]||{}).length>1?'s':''} non vérifié${Object.keys(NV[K]||{}).length>1?'s':''}</b> : à reprendre. Aucune conclusion n’est tirée d’un contrôle non réalisé.</p>`;
  const shown=S.showall?list:list.filter((c,i)=>i<nShow||c.src==='atelier');
- h+=ans<2?'<p class="sl">Répondez à au moins deux questions de l’enquête pour classer les causes.</p>':list.length?head+'<div class="cl">'+shown.map(c=>{const i=list.indexOf(c);return card(c,i,stOf(c),i===nxi)}).join('')+'</div>':'<p class="sl">Aucune cause ne correspond encore à ces réponses : ajoutez-la ci-dessous, elle sera proposée à l’expert.</p>';
+ h+=ans<2?'<p class="sl">'+esc(missingMessage)+'</p>':list.length?head+'<div class="cl">'+shown.map(c=>{const i=list.indexOf(c);return card(c,i,stOf(c),i===nxi)}).join('')+'</div>':'<p class="sl">Aucune cause ne correspond encore à ces réponses : ajoutez-la ci-dessous, elle sera proposée à l’expert.</p>';
  if(ans>=2&&list.length>shown.length)h+=`<p class="sl">${list.length-shown.length} autre${list.length-shown.length>1?'s':''} cause${list.length-shown.length>1?'s':''} possible${list.length-shown.length>1?'s':''}, voir le diagramme en bas de page. <button type="button" class="lk" id="showall">Afficher toutes les causes</button></p>`;
  const out=[];
  if(!d){if(S.qui==='qual')out.push('<span class="nvm"></span><b>Détecté par le service qualité après fabrication :</b> bloquer le lot concerné'+(S.etendue==='partie'?', retrouver par la traçabilité (heure, ordre de fabrication) la partie de série touchée':S.etendue==='tot'?' et trier la totalité de la série':'')+'.');
@@ -202,7 +213,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.hfix){undo(+b.dataset.hfix);render();return}
  if(b.dataset.new){NUM[base()]=(NUM[base()]||0)+1;render();return}
  if(b.id==='print'){window.print();return}
- const o=b.closest('.opts');if(o){const k=o.dataset.k,v=b.dataset.v;S[k]=(S[k]===v&&k!=='param')?undefined:v;render();}
+ const o=b.closest('.opts[data-k]');if(o){const k=o.dataset.k,v=b.dataset.v;S[k]=(S[k]===v&&k!=='param')?undefined:v;render();}
 });
 let measureTimer;
 /* Saisie manuelle d'une valeur relevée : le classement se met à jour sans perdre le focus */
@@ -221,3 +232,4 @@ window.VPConsolidation?.bind({sector:'TP',S,REC,OK,NV,NUM,HIST,render,cands,KEY,
  families:['Matière','Outillage','Moyen','Paramètres'],
  nativeSpec(state){state={...state};const old={...S};try{Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,state);return {base:base(),params:Object.keys(MES),candidates:S.br==='derive'?DRV.map((c,k)=>({...c,id:'d'+k})).filter(c=>c.p.includes(S.param)):cands().filter(c=>c.src!=='atelier')};}finally{Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,old)}},choices:{def:DEFS.map(d=>d[0]),fam:['all',...FAM.map(x=>x[0])],qd:'text',more:'boolean',showall:'boolean',mes:'object',br:SIT.map(x=>x[0]),param:PROC.map(p=>p[0]),...Object.fromEntries(Object.entries({ou:OU,quand:QUAND,freq:FREQ,terme:TERME,qui:QUI,combien:COMBIEN,vis:VIS,etendue:ETENDUE}).map(([k,v])=>[k,v.map(x=>x[0])]))}});
 })();
+
